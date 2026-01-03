@@ -1,0 +1,35 @@
+# Create the main project directory and subdirectories
+mkdir -Force proyecto_web_inmersiva
+mkdir -Force proyecto_web_inmersiva\static\css
+mkdir -Force proyecto_web_inmersiva\static\js
+mkdir -Force proyecto_web_inmersiva\static\models
+mkdir -Force proyecto_web_inmersiva\templates
+
+O
+
+# Alternative approach
+"css", "js", "models" | ForEach-Object { New-Item -ItemType Directory -Force -Path "proyecto_web_inmersiva\static\$_" }
+New-Item -ItemType Directory -Force -Path "proyecto_web_inmersiva\templates"
+
+
+Paso 2: Crear el archivo requirements.
+
+echo "Flask==2.0.1" > requirements.txt
+
+
+# Asegúrate de estar en el directorio correcto
+cd C:\Users\Luis\Desktop\proyecto_web_inmersiva\proyecto_web_inmersiva\static\js
+
+# Descargar Three.js
+Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js" -OutFile "three.min.js"
+
+# Descargar módulos adicionales de Three.js (versión ESM)
+Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/jsm/controls/OrbitControls.js" -OutFile "OrbitControls.js"
+Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/jsm/postprocessing/EffectComposer.js" -OutFile "EffectComposer.js"
+Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/jsm/postprocessing/RenderPass.js" -OutFile "RenderPass.js"
+Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/jsm/postprocessing/UnrealBloomPass.js" -OutFile "UnrealBloomPass.js"
+
+
+
+cd C:\Users\Luis\Desktop\proyecto_web_inmersiva\proyecto_web_inmersiva
+python app.py

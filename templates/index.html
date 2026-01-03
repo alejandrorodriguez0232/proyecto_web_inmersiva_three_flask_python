@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia Inmersiva 3D Interactiva</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+</head>
+<body>
+    <div id="scene-container"></div>
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <div id="loading-text">Cargando experiencia 3D...</div>
+    </div>
+    <div id="ui-overlay">
+        <div id="controls">
+            <h2>Controles</h2>
+            <div class="control-group">
+                <button id="toggle-effects">Efectos ON/OFF</button>
+                <button id="toggle-wireframe">Mostrar Malla</button>
+                <button id="add-particle">Añadir Partícula</button>
+            </div>
+            <div class="control-group" id="stats">
+                <div>FPS: <span id="fps">0</span></div>
+                <div>Objetos: <span id="object-count">0</span></div>
+            </div>
+        </div>
+        <div id="instructions">
+            <p>🖱️ Click Izquierdo: Seleccionar objeto</p>
+            <p>🖱️ Click Derecho + Arrastrar: Rotar vista</p>
+            <p>🖱️ Rueda del ratón: Acercar/Alejar</p>
+            <p>🖱️ Click Central + Arrastrar: Mover vista</p>
+            <p>⌨️ W/A/S/D: Mover objeto seleccionado</p>
+            <p>⌨️ Q/E: Rotar objeto</p>
+            <p>⌨️ R: Reiniciar posición</p>
+        </div>
+    </div>
+
+    <!-- Three.js y módulos -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/jsm/"
+        }
+    }
+    </script>
+    
+    <!-- Tu archivo JavaScript principal -->
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
